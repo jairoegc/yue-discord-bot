@@ -490,7 +490,7 @@ async function generateResponse(message) {
     if (toolCall && allowFunctionCall) {
       let result;
       switch (toolCall.function.name) {
-        case 'start_palworld_server':
+        case 'start_palworld_server': {
           const isRunning = await checkServerRunning();
           if (isRunning) {
             result = "⚠️ El servidor ya está en ejecución";
@@ -498,6 +498,7 @@ async function generateResponse(message) {
             result = await startServer();
           }
           break;
+        }
         case 'close_palworld_server':
           result = await closeServer();
           break;
