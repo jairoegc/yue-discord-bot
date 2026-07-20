@@ -1,0 +1,33 @@
+schema: spec-driven
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+context: |
+  Yue: a Spanish-speaking Discord bot with one shared conversation
+  and one shared long-term memory across all users in a server (not
+  per-user/per-channel — deliberate).
+
+  Tech stack: Node.js, ES modules, discord.js v14, openai SDK
+  pointed at the DeepSeek API (not OpenAI itself), dotenv.
+  No database — state lives in long_term_memory.json/chat_history.json.
+  No tests currently.
+
+  Full shared context (stack defaults, architecture, practices,
+  AI-usage policy): ../sdd-context-personal, also loaded via CLAUDE.md.
+
+  Conventions: conclusion-first docs, [HYPOTHESIS] vs [FACT] marking,
+  English for code/specs/commits. GitFlow: feat-/fix-/spike- -> dev
+  -> stage -> prod (see sdd-context-personal/context/engineering-practices.md).
+
+  Never read or print .env contents (DISCORD_TOKEN, DEEPSEEK_API_KEY,
+  etc.) in a session.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
